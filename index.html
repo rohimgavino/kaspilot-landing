@@ -951,15 +951,76 @@
             transition: border-color 0.3s;
         }
 
-        .faq-question {
+        button.faq-question {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: inherit;
+            font-family: inherit;
+            text-align: left;
             padding: 20px 24px;
             cursor: pointer;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 12px;
             font-weight: 600;
             font-size: 15px;
             user-select: none;
+        }
+
+        button:focus-visible,
+        a:focus-visible,
+        input:focus-visible,
+        textarea:focus-visible,
+        select:focus-visible {
+            outline: 2px solid #818cf8;
+            outline-offset: 3px;
+        }
+
+        .video-play-overlay {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: rgba(2, 6, 23, 0.42);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.25s ease;
+        }
+
+        .video-play-overlay:hover {
+            background: rgba(2, 6, 23, 0.28);
+        }
+
+        .video-play-btn {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 0 30px rgba(16, 185, 129, 0.6);
+            transition: transform 0.25s ease;
+        }
+
+        .video-play-overlay:hover .video-play-btn {
+            transform: scale(1.08);
+        }
+
+        .video-play-label {
+            color: white;
+            font-weight: 700;
+            font-size: 13px;
+            margin-top: 12px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
         }
 
         .faq-answer {
@@ -1037,6 +1098,41 @@
                 padding: 60px 0 80px 0;
             }
         }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 16px;
+            }
+            .hero-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .hero-actions .btn-primary,
+            .hero-actions .btn-secondary {
+                width: 100%;
+                text-align: center;
+            }
+            .pricing-card {
+                padding: 28px 20px;
+            }
+            .checkout-modal {
+                padding: 20px 16px;
+            }
+            button.faq-question {
+                padding: 16px 18px;
+                font-size: 14px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .laser-line {
+                animation: none;
+            }
+            *, *::before, *::after {
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
             /* Laser Scan Line Animation from promo_demo.html */
         .laser-line {
             position: absolute;
@@ -1078,7 +1174,7 @@
             <p class="hero-desc">Lupakan spreadsheet yang rumit dan aplikasi keuangan yang membingungkan. Catat transaksi lewat ketikan biasa, kirim Voice Note, atau foto struk belanjaan. Dashboard visual terupdate otomatis secara real-time.</p>
             <div class="hero-actions">
                 <button type="button" class="btn-primary js-open-checkout">Dapatkan Akses Instan</button>
-                <a href="https://wa.me/628991977560?text=Halo%20admin%2C%20saya%20sudah%20bayar%20dan%20ingin%20akses%20template%20KasPilot" class="btn-secondary js-wa-link" data-wa-text="Halo admin, saya sudah bayar dan ingin paket aktivasi KasPilot: template, license key, dan Script ID Library" target="_blank">Minta Akses Setelah Bayar</a>
+                <a href="#video-hp" class="btn-secondary">Tonton Video Demo</a>
                 <a href="#fitur" class="btn-secondary">Pelajari Fitur</a>
             </div>
 
@@ -1090,7 +1186,7 @@
                     <div class="dot dot-green"></div>
                 </div>
                 <div id="hero-3d-canvas" class="mockup-3d-canvas-container"></div>
-                <img src="dashboard_mockup.jpg" alt="KasPilot Dashboard Mockup Preview" class="mockup-img" id="mockup-img">
+                <img src="dashboard_mockup.jpg" alt="KasPilot Dashboard Mockup Preview" class="mockup-img" id="mockup-img" decoding="async">
             </div>
         </div>
     </section>
@@ -1187,7 +1283,7 @@
                     <!-- Scanning Modal Overlay (Hidden by default) -->
                     <div id="scanOverlay" style="display: none; position: absolute; inset: 0; background: rgba(2, 6, 23, 0.92); backdrop-filter: blur(8px); z-index: 30; flex-direction: column; align-items: center; justify-content: center; padding: 20px;">
                         <div style="position: relative; width: 190px; height: 250px; border-radius: 16px; overflow: hidden; border: 2px solid rgba(6,182,212,0.6); box-shadow: 0 0 30px rgba(6,182,212,0.3);">
-                            <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=400&q=80" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.85;" alt="Struk Belanja">
+                            <img src="https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=400&q=80" loading="lazy" decoding="async" style="width: 100%; height: 100%; object-fit: cover; opacity: 0.85;" alt="Struk Belanja">
                             <div class="laser-line"></div>
                         </div>
                         <div style="margin-top: 14px; text-align: center;">
@@ -1304,19 +1400,16 @@
                     <!-- Video Player Screen -->
                     <div style="position: relative; width: 100%; height: 580px; border-radius: 28px; overflow: hidden; background: #000;">
                         <!-- HTML5 Video Player -->
-                        <video id="kaspilot-hp-video" controls poster="dashboard_mockup.jpg" style="width: 100%; height: 100%; object-fit: cover;" playsinline>
+                        <video id="kaspilot-hp-video" controls preload="metadata" poster="dashboard_mockup.jpg" style="width: 100%; height: 100%; object-fit: cover;" playsinline>
                             <source src="video_2026-08-10_12-23-34.mp4" type="video/mp4">
-                            <source src="video_demo_hp.mp4" type="video/mp4">
                             Browser Anda tidak mendukung pemutar video HTML5.
                         </video>
 
                         <!-- Custom Play Overlay Button (Hidden when playing) -->
-                        <div id="video-play-overlay" onclick="toggleHpVideo()" style="position: absolute; inset: 0; background: rgba(2, 6, 23, 0.4); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: all 0.3s;">
-                            <div style="width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, #10b981, #059669); color: white; display: flex; align-items: center; justify-content: center; font-size: 24px; box-shadow: 0 0 30px rgba(16,185,129,0.6); transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
-                                ▶
-                            </div>
-                            <span style="color: white; font-weight: 700; font-size: 13px; margin-top: 12px; text-shadow: 0 2px 4px rgba(0,0,0,0.8);">Klik Untuk Putar Video HP</span>
-                        </div>
+                        <button type="button" id="video-play-overlay" class="video-play-overlay" onclick="toggleHpVideo()" aria-label="Putar video demo penggunaan KasPilot">
+                            <span class="video-play-btn" aria-hidden="true">▶</span>
+                            <span class="video-play-label">Klik Untuk Putar Video HP</span>
+                        </button>
                     </div>
                 </div>
 
@@ -1476,8 +1569,8 @@
                     <li>Lisensi Lifetime untuk 1 Spreadsheet Aktif</li>
                 </ul>
                 <div class="payment-note">
-                    <span class="payment-pill">QRIS custom</span>
-                    <span class="payment-pill">Transfer bank</span>
+                    <span class="payment-pill">QRIS Otomatis</span>
+                    <span class="payment-pill">Transfer Bank</span>
                     <span class="payment-pill">Konfirmasi WA</span>
                 </div>
                 <button type="button" class="btn-pricing-cta js-open-checkout">Miliki Sekarang Juga</button>
@@ -1497,50 +1590,50 @@
             <div class="faq-container">
                 <!-- FAQ 1 -->
                 <div class="faq-item">
-                    <div class="faq-question">
+                    <button type="button" class="faq-question" aria-expanded="false">
                         <span>Apakah data keuangan saya aman?</span>
-                        <span class="faq-arrow">▼</span>
-                    </div>
+                        <span class="faq-arrow" aria-hidden="true">▼</span>
+                    </button>
                     <div class="faq-answer">
                         Ya, 100% aman. Data keuangan Anda tersimpan langsung di akun Google Drive pribadi Anda sendiri (melalui Google Spreadsheet). Kami selaku penjual sama sekali tidak mempunyai akses ke data ataupun riwayat transaksi Anda.
                     </div>
                 </div>
                 <!-- FAQ 2 -->
                 <div class="faq-item">
-                    <div class="faq-question">
+                    <button type="button" class="faq-question" aria-expanded="false">
                         <span>Apakah saya perlu membayar biaya bulanan?</span>
-                        <span class="faq-arrow">▼</span>
-                    </div>
+                        <span class="faq-arrow" aria-hidden="true">▼</span>
+                    </button>
                     <div class="faq-answer">
                         Tidak. Template ini bersistem sekali bayar saja (one-time payment). Tidak ada biaya bulanan. Anda meng-host skripnya sendiri di layanan gratis Google Apps Script milik Anda seumur hidup.
                     </div>
                 </div>
                 <!-- FAQ 3 -->
                 <div class="faq-item">
-                    <div class="faq-question">
+                    <button type="button" class="faq-question" aria-expanded="false">
                         <span>Bagaimana cara kerja fitur Scan Struk & Suara dengan AI?</span>
-                        <span class="faq-arrow">▼</span>
-                    </div>
+                        <span class="faq-arrow" aria-hidden="true">▼</span>
+                    </button>
                     <div class="faq-answer">
                         Bot ini terintegrasi dengan API Key Gemini (dari Google) atau Groq. Anda hanya perlu membuat API Key gratis pada platform penyedia AI tersebut, lalu menempelkannya di Setup Wizard. Panduan lengkap cara mendapatkan API Key gratis sudah kami sediakan di dalam paket pembelian.
                     </div>
                 </div>
                 <!-- FAQ 4 -->
                 <div class="faq-item">
-                    <div class="faq-question">
+                    <button type="button" class="faq-question" aria-expanded="false">
                         <span>Apakah orang awam bisa memasangnya sendiri?</span>
-                        <span class="faq-arrow">▼</span>
-                    </div>
+                        <span class="faq-arrow" aria-hidden="true">▼</span>
+                    </button>
                     <div class="faq-answer">
                         Sangat bisa. Kami telah mendesain Setup Wizard interaktif yang membimbing Anda mengisi parameter. Anda hanya perlu mengikuti petunjuk teks dan video panduan kami yang berdurasi kurang dari 3 menit.
                     </div>
                 </div>
                 <!-- FAQ 5 -->
                 <div class="faq-item">
-                    <div class="faq-question">
+                    <button type="button" class="faq-question" aria-expanded="false">
                         <span>Bagaimana sistem License Key bekerja?</span>
-                        <span class="faq-arrow">▼</span>
-                    </div>
+                        <span class="faq-arrow" aria-hidden="true">▼</span>
+                    </button>
                     <div class="faq-answer">
                         Setiap pembeli mendapatkan License Key pribadi. Saat Setup Wizard dijalankan pertama kali, lisensi akan terikat ke spreadsheet pembeli sehingga akses tetap rapi dan tidak bisa dipakai sembarang salinan.
                     </div>
@@ -2207,14 +2300,17 @@ Saya akan kirim bukti pembayaran di chat ini. Setelah terkonfirmasi, mohon dikir
             const question = item.querySelector('.faq-question');
             question.addEventListener('click', () => {
                 const isActive = item.classList.contains('active');
-                
+
                 // Close all other items
                 faqItems.forEach(otherItem => {
                     otherItem.classList.remove('active');
+                    const otherBtn = otherItem.querySelector('.faq-question');
+                    if (otherBtn) otherBtn.setAttribute('aria-expanded', 'false');
                 });
 
                 if (!isActive) {
                     item.classList.add('active');
+                    question.setAttribute('aria-expanded', 'true');
                 }
             });
         });
